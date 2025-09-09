@@ -1,13 +1,13 @@
 [package]
 name = "kill-switch-plugin"
 version = "0.1.0"
-edition = "2021"
 
 [dependencies]
-pinocchio = "0.9.1"
-pinocchio-pubkey = "0.3.0"
-pinocchio-system = "0.3.0"
-shank = "0.4.5"
+pinocchio = { git = "https://github.com/anza-xyz/pinocchio.git" }
+pinocchio-log = { git = "https://github.com/anza-xyz/pinocchio.git" }
+pinocchio-pubkey = { git = "https://github.com/anza-xyz/pinocchio.git" }
+pinocchio-system = { git = "https://github.com/anza-xyz/pinocchio.git" }
+shank = "0.4.2"
 
 [features]
 test-bpf = []
@@ -15,3 +15,7 @@ no-entrypoint = []
 
 [lib]
 crate-type = ["cdylib", "lib"]
+
+[dev-dependencies]
+litesvm = "0.6.1"
+solana-sdk = "3.0.0"

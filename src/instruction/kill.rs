@@ -1,17 +1,12 @@
-use core::ops::Rem;
 
 use pinocchio::{
     account_info::AccountInfo,
-    instruction::{Seed, Signer},
     program_error::ProgramError,
-    pubkey::{self, Pubkey},
-    sysvars::rent::Rent,
     ProgramResult,
 };
 
-use pinocchio_system::instructions::CreateAccount;
 
-use crate::{error::KillSwitchError, state::KillSwitchState};
+use crate::state::KillSwitchState;
 
 pub fn process_kill(accounts: &[AccountInfo], data: &[u8]) -> ProgramResult {
     let [payer_acc, kill_switch_acc, _remaining @ ..] = accounts else {
@@ -30,7 +25,7 @@ pub fn process_kill(accounts: &[AccountInfo], data: &[u8]) -> ProgramResult {
 
     KillSwitchState::kill(
         unsafe { kill_switch_acc.borrow_mut_data_unchecked() },
-        &payer_acc.key(),
+        payer_acc.key(),
     )?;
     Ok(())
 }

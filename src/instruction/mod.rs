@@ -32,7 +32,7 @@ mod idl_gen {
     use super::InitializeKillSwitchStateIxData;
 
     #[derive(shank::ShankInstruction)]
-    enum KillSwitchInstruction {
+    enum _KillSwitchInstruction {
         #[account(0, writable, signer, name = "payer_acc", desc = "Fee payer account")]
         #[account(1, writable, name = "state_acc", desc = "New State account")]
         #[account(2, name = "sysvar_rent_acc", desc = "Sysvar rent account")]

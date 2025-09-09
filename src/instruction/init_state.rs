@@ -2,14 +2,14 @@ use pinocchio::{
     account_info::AccountInfo,
     instruction::{Seed, Signer},
     program_error::ProgramError,
-    pubkey::{self, Pubkey},
+    pubkey::{self},
     sysvars::rent::Rent,
     ProgramResult,
 };
 
 use pinocchio_system::instructions::CreateAccount;
 
-use crate::{error::KillSwitchError, state::KillSwitchState};
+use crate::state::KillSwitchState;
 
 #[repr(C)]
 #[derive(Clone, Copy, Debug, PartialEq, shank::ShankType)]
@@ -42,7 +42,7 @@ pub fn process_initialize_kill_switch_state(
     }
 
     // subtract the app id and add the flag
-    let acc_len = (data.len() - 31) as usize;
+    let acc_len = data.len() - 31;
     let rent = Rent::from_account_info(sysvar_rent_acc)?;
 
     let bump_binding = [kill_switch_bump];
