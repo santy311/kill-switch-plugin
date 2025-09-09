@@ -192,7 +192,12 @@ fn test_enable_kill_switch() {
         2u8,
         &account_pubkeys,
     );
-    execute_instruction(&mut svm, &fee_payer, init_ix).unwrap();
+    let result = execute_instruction(&mut svm, &fee_payer, init_ix).unwrap();
+    println!(
+        "Initialize state - CU consumed: {}",
+        result.compute_units_consumed
+    );
+    println!("result: {:?}", result);
 
     // Enable the kill switch using account1 (who is in the authorized list)
     let enable_ix = create_enable_ix(program_id, &account1, kill_switch_pda, app_id, bump);
@@ -201,6 +206,7 @@ fn test_enable_kill_switch() {
         "Enable kill switch - CU consumed: {}",
         result.compute_units_consumed
     );
+    println!("result: {:?}", result);
 
     // Verify the kill switch is now enabled
     let account_data = svm.get_account(&kill_switch_pda).unwrap().data;

@@ -6,8 +6,6 @@ use pinocchio::{
     sysvars::rent::Rent,
     ProgramResult,
 };
-use pinocchio_log::log;
-
 use pinocchio_system::instructions::CreateAccount;
 
 use crate::state::KillSwitchState;

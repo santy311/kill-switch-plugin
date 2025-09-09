@@ -18,25 +18,20 @@ fn process_instruction(
     accounts: &[AccountInfo],
     instruction_data: &[u8],
 ) -> ProgramResult {
-    msg!("Processing instruction");
     let (ix_disc, instruction_data) = instruction_data
         .split_first()
         .ok_or(ProgramError::InvalidInstructionData)?;
 
-    msg!("Ix discriminator");
     match KillSwitchInstruction::try_from(ix_disc)? {
         KillSwitchInstruction::InitializeState => {
-            msg!("Ix:0");
             instruction::process_initialize_kill_switch_state(accounts, instruction_data)?;
             Ok(())
         }
         KillSwitchInstruction::Kill => {
-            msg!("Ix:2");
             instruction::process_kill(accounts, instruction_data)?;
             Ok(())
         }
         KillSwitchInstruction::Enable => {
-            msg!("Ix:3");
             instruction::process_enable(accounts, instruction_data)?;
             Ok(())
         }
