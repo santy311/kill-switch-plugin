@@ -1,10 +1,4 @@
-
-use pinocchio::{
-    account_info::AccountInfo,
-    program_error::ProgramError,
-    ProgramResult,
-};
-
+use pinocchio::{account_info::AccountInfo, program_error::ProgramError, ProgramResult};
 
 use crate::state::KillSwitchState;
 
@@ -17,8 +11,8 @@ pub fn process_kill(accounts: &[AccountInfo], data: &[u8]) -> ProgramResult {
         return Err(ProgramError::MissingRequiredSignature);
     }
 
-    if !kill_switch_acc.data_is_empty() {
-        return Err(ProgramError::AccountAlreadyInitialized);
+    if kill_switch_acc.data_is_empty() {
+        return Err(ProgramError::UninitializedAccount);
     }
 
     KillSwitchState::validate_pda(data[32], kill_switch_acc.key(), &data[..32])?;

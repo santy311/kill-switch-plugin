@@ -1,5 +1,4 @@
 #![allow(unexpected_cfgs)]
-
 use crate::instruction::{self, KillSwitchInstruction};
 use pinocchio::{
     account_info::AccountInfo, default_panic_handler, msg, no_allocator, program_entrypoint,
@@ -19,10 +18,12 @@ fn process_instruction(
     accounts: &[AccountInfo],
     instruction_data: &[u8],
 ) -> ProgramResult {
+    msg!("Processing instruction");
     let (ix_disc, instruction_data) = instruction_data
         .split_first()
         .ok_or(ProgramError::InvalidInstructionData)?;
 
+    msg!("Ix discriminator");
     match KillSwitchInstruction::try_from(ix_disc)? {
         KillSwitchInstruction::InitializeState => {
             msg!("Ix:0");

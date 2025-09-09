@@ -6,6 +6,7 @@ use pinocchio::{
     sysvars::rent::Rent,
     ProgramResult,
 };
+use pinocchio_log::log;
 
 use pinocchio_system::instructions::CreateAccount;
 
@@ -64,7 +65,7 @@ pub fn process_initialize_kill_switch_state(
 
     KillSwitchState::initialize(
         unsafe { kill_switch_acc.borrow_mut_data_unchecked() },
-        &data[33..],
+        &data[32..],
     )?;
 
     Ok(())

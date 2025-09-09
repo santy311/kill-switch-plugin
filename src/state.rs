@@ -2,19 +2,11 @@ use pinocchio::{program_error::ProgramError, pubkey::Pubkey};
 
 use crate::error::KillSwitchError;
 
-#[repr(u8)]
-#[derive(Clone, Copy, Debug, PartialEq, shank::ShankType)]
-pub enum State {
-    Uninitialized,
-    Initialized,
-    Updated,
-}
-
 #[repr(C)]
 #[derive(Clone, Copy, Debug, PartialEq, shank::ShankAccount)]
 pub struct KillSwitchState {
-    pub number_of_accounts: u64,
-    pub is_enabled: bool,
+    pub number_of_accounts: u8,
+    pub is_enabled: u8,
     _padding: [u8; 7],
 }
 
@@ -60,10 +52,12 @@ impl KillSwitchState {
 
     pub fn enable(acc_data: &mut [u8], enabler_pubkey: &Pubkey) -> Result<(), ProgramError> {
         let enabled_accounts = acc_data[0];
+        let number_of_accounts = acc_data[1];
 
         let start_index = 2 + enabled_accounts as usize * 32;
+        let end_index = 2 + number_of_accounts as usize * 32;
 
-        for (i, pubkey) in acc_data[start_index..].chunks(32).enumerate() {
+        for (i, pubkey) in acc_data[start_index..end_index].chunks(32).enumerate() {
             if pubkey == enabler_pubkey.as_ref() {
                 let current_index = start_index + i * 32;
                 let temp: [u8; 32] = acc_data[current_index..current_index + 32]
@@ -73,10 +67,10 @@ impl KillSwitchState {
                     .copy_from_slice(enabler_pubkey.as_ref());
                 acc_data[start_index..start_index + 32].copy_from_slice(&temp);
                 acc_data[0] += 1;
-                break;
+                return Ok(());
             }
         }
 
-        Ok(())
+        Err(KillSwitchError::InvalidMember.into())
     }
 }

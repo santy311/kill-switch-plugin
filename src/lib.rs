@@ -3,11 +3,11 @@
 #[cfg(not(feature = "no-entrypoint"))]
 mod entrypoint;
 
-#[cfg(feature = "std")]
-extern crate std;
+// #[cfg(feature = "std")]
+// extern crate std;
 
 pub mod error;
 pub mod instruction;
 pub mod state;
 
-pinocchio_pubkey::declare_id!("ENrRns55VechXJiq4bMbdx7idzQh7tvaEJoYeWxRNe7Y");
+pinocchio_pubkey::declare_id!("5gYtt9eGEvarxvNWxkM5DD8SsGQB8zbQnqUpDZDMtrtm");
