@@ -1,0 +1,17 @@
+[package]
+name = "kill-switch-plugin"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+pinocchio = "0.9.1"
+pinocchio-pubkey = "0.3.0"
+pinocchio-system = "0.3.0"
+shank = "0.4.5"
+
+[features]
+test-bpf = []
+no-entrypoint = []
+
+[lib]
+crate-type = ["cdylib", "lib"]
